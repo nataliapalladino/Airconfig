@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agencia de Viajes | Descubre el Mundo</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            border-bottom: 2px solid #e5e5e5;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #E4002B; /* Rojo Air France */
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #E4002B;
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c40024;
+        }
+        
+        /* Destinos Populares */
+        .destinos {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: #000000;
+        }
+        
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .destino-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .destino-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destino-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .destino-content {
+            padding: 20px;
+        }
+        
+        .destino-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .destino-content p {
+            color: #666666;
+            margin-bottom: 15px;
+        }
+        
+        .destino-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #E4002B;
+        }
+        
+        /* Servicios */
+        .servicios {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+        
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .servicio-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .servicio-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #E4002B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #ffffff;
+            font-size: 30px;
+        }
+        
+        .servicio-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+        
+        .servicio-card p {
+            color: #666666;
+        }
+        
+        /* Ofertas Especiales */
+        .ofertas {
+            padding: 80px 0;
+            background-color: #f8f8f8;
+        }
+        
+        .ofertas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .oferta-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .oferta-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #E4002B;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .oferta-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .oferta-content {
+            padding: 20px;
+        }
+        
+        .oferta-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .oferta-content p {
+            color: #666666;
+            margin-bottom: 15px;
+        }
+        
+        .oferta-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .current-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #E4002B;
+            margin-right: 10px;
+        }
+        
+        .old-price {
+            font-size: 18px;
+            color: #999999;
+            text-decoration: line-through;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .newsletter-btn {
+            background-color: #E4002B;
+            color: #ffffff;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 4px 4px 0;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333333;
+            color: #cccccc;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-circle"></div>
+                <div class="logo-text">VIAJES GLOBAL</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Descubre el mundo con nosotros</h1>
+            <p>Vive experiencias únicas en los destinos más fascinantes del planeta</p>
+            <a href="#" class="btn">Explorar Destinos</a>
+        </div>
+    </section>
+
+    <!-- Destinos Populares -->
+    <section class="destinos">
+        <div class="container">
+            <h2 class="section-title">Destinos Populares</h2>
+            <div class="destinos-grid">
+                <div class="destino-card">
+                    <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="París" class="destino-img">
+                    <div class="destino-content">
+                        <h3>París, Francia</h3>
+                        <p>La ciudad del amor te espera con sus icónicos monumentos y exquisita gastronomía.</p>
+                        <div class="destino-price">Desde €599</div>
+                    </div>
+                </div>
+                
+                <div class="destino-card">
+                    <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tokio" class="destino-img">
+                    <div class="destino-content">
+                        <h3>Tokio, Japón</h3>
+                        <p>Descubre la perfecta armonía entre tradición y modernidad en la capital japonesa.</p>
+                        <div class="destino-price">Desde €1,199</div>
+                    </div>
+                </div>
+                
+                <div class="destino-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nueva York" class="destino-img">
+                    <div class="destino-content">
+                        <h3>Nueva York, USA</h3>
+                        <p>Experimenta la energía de la ciudad que nunca duerme con sus rascacielos y cultura.</p>
+                        <div class="destino-price">Desde €849</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">✈️</div>
+                    <h3>Vuelos</h3>
+                    <p>Encuentra las mejores tarifas en vuelos nacionales e internacionales.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="servicio-icon">🏨</div>
+                    <h3>Hoteles</h3>
+                    <p>Reserva alojamientos de calidad en los destinos más populares.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="servicio-icon">🚗</div>
+                    <h3>Alquiler de Coches</h3>
+                    <p>Movilidad total con nuestras opciones de alquiler de vehículos.</p>
+                </div>
+                
+                <div class="servicio-card">
+                    <div class="servicio-icon">🗺️</div>
+                    <h3>Paquetes Turísticos</h3>
+                    <p>Todo incluido: vuelo, hotel y actividades en un solo paquete.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ofertas Especiales -->
+    <section class="ofertas">
+        <div class="container">
+            <h2 class="section-title">Ofertas Especiales</h2>
+            <div class="ofertas-grid">
+                <div class="oferta-card">
+                    <div class="oferta-badge">-30%</div>
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Roma" class="oferta-img">
+                    <div class="oferta-content">
+                        <h3>Roma en Primavera</h3>
+                        <p>Disfruta de la Ciudad Eterna en su mejor época del año.</p>
+                        <div class="oferta-price">
+                            <span class="current-price">€699</span>
+                            <span class="old-price">€999</span>
+                        </div>
+                        <a href="#" class="btn">Reservar Ahora</a>
+                    </div>
+                </div>
+                
+                <div class="oferta-card">
+                    <div class="oferta-badge">-25%</div>
+                    <img src="https://images.unsplash.com/photo-1562602833-04cd93e236aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bali" class="oferta-img">
+                    <div class="oferta-content">
+                        <h3>Paraíso en Bali</h3>
+                        <p>Escápate a las playas y templos de esta isla indonesia.</p>
+                        <div class="oferta-price">
+                            <span class="current-price">€1,099</span>
+                            <span class="old-price">€1,465</span>
+                        </div>
+                        <a href="#" class="btn">Reservar Ahora</a>
+                    </div>
+                </div>
+                
+                <div class="oferta-card">
+                    <div class="oferta-badge">-20%</div>
+                    <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Londres" class="oferta-img">
+                    <div class="oferta-content">
+                        <h3>Fin de Semana en Londres</h3>
+                        <p>Descubre la capital británica en un escape urbano perfecto.</p>
+                        <div class="oferta-price">
+                            <span class="current-price">€449</span>
+                            <span class="old-price">€561</span>
+                        </div>
+                        <a href="#" class="btn">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Suscríbete a Nuestro Boletín</h2>
+            <p>Recibe las mejores ofertas y promociones directamente en tu correo electrónico.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Tu correo electrónico" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Destinos</h3>
+                    <ul>
+                        <li><a href="#">Europa</a></li>
+                        <li><a href="#">América</a></li>
+                        <li><a href="#">Asia</a></li>
+                        <li><a href="#">África</a></li>
+                        <li><a href="#">Oceanía</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="#">Vuelos</a></li>
+                        <li><a href="#">Hoteles</a></li>
+                        <li><a href="#">Alquiler de Coches</a></li>
+                        <li><a href="#">Paquetes Turísticos</a></li>
+                        <li><a href="#">Seguros de Viaje</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Trabaja con Nosotros</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Atención al Cliente</h3>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Cancelaciones</a></li>
+                        <li><a href="#">Modificaciones</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Agencia de Viajes Global. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
